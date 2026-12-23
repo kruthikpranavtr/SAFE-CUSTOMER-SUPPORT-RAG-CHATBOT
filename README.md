@@ -169,10 +169,10 @@ The built-in **User Study Module** (`/study`) tests whether users can catch erro
    ```
 4. Start the FastAPI backend server:
    ```bash
-   uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+   uvicorn backend.app.main:app --host 0.0.0.0 --port 8002 --reload
    ```
-   The backend API will run at: `http://localhost:8000`  
-   Interactive API docs (Swagger UI): `http://localhost:8000/docs`
+   The backend API will run at: `http://localhost:8002`  
+   Interactive API docs (Swagger UI): `http://localhost:8002/docs`
 
 ### Frontend Setup
 1. In a second terminal, navigate to the frontend:
