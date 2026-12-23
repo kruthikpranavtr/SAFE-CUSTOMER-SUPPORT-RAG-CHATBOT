@@ -250,7 +250,10 @@ export const ChatPage: React.FC<ChatPageProps> = ({
   };
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Move only the message list. scrollIntoView also moved the whole page when it opened.
+    const list = messagesEndRef.current?.parentElement;
+    list?.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+    if (messages.length > 0) messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
   useEffect(() => {
@@ -682,7 +685,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
         </div>
 
         {/* Messages List Area */}
-        <div className="flex-1 p-6 overflow-y-auto space-y-6">
+        <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-6">
           {messages.length === 0 ? (
             /* ===================== WELCOME SCREEN (SECTION 45) ===================== */
             <div className="h-full flex flex-col items-center justify-center text-center max-w-lg mx-auto py-8 space-y-6 animate-fadeIn">
@@ -762,7 +765,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                   <div className="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 border border-slate-200 mt-1 shadow-sm">
                     <Bot className="w-4 h-4 text-teal-600" />
                   </div>
-                  <div className="max-w-2xl w-full bg-slate-50/90 border border-slate-200 rounded-2xl rounded-tl-none p-4 sm:p-5 shadow-sm space-y-4">
+                  <div className="max-w-2xl w-full min-w-0 bg-slate-50/90 border border-slate-200 rounded-2xl rounded-tl-none p-4 sm:p-5 shadow-sm space-y-4">
                     {/* Assistant Header & Confidence Pill */}
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-3">
                       <div className="flex items-center space-x-2">

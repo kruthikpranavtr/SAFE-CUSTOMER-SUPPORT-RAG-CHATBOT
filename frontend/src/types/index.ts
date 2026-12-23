@@ -158,8 +158,8 @@ export interface StudyMetrics {
   avg_response_time_seconds: number;
   source_view_rate_percent: number;
   evidence_view_rate_percent: number;
-  condition_a_catch_rate: number;
-  condition_b_catch_rate: number;
+  condition_a_catch_rate: number | null;
+  condition_b_catch_rate: number | null;
 }
 
 export interface DashboardStats {
@@ -175,8 +175,8 @@ export interface DashboardStats {
   error_catch_rate: number;
   source_view_rate: number;
   evidence_view_rate: number;
-  condition_a_catch_rate: number;
-  condition_b_catch_rate: number;
+  condition_a_catch_rate: number | null;
+  condition_b_catch_rate: number | null;
   feedback_distribution: Record<string, number>;
   confidence_distribution: Record<string, number>;
   error_detection_breakdown: Record<string, number>;

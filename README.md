@@ -4,6 +4,10 @@ An AI-powered, evidence-based customer support web application designed to reduc
 
 ---
 
+**Try it:** https://kruthikpranavtr.github.io/SAFE-CUSTOMER-SUPPORT-RAG-CHATBOT/
+
+The public page has no server. It answers from the seven policy PDFs inside the browser (`frontend/src/services/policyEngine.ts`), says so when the documents have no answer, and keeps the history only in that browser. Uploading documents, human support requests, ChromaDB search and Gemini/OpenAI answers need the full app below. Build the public version with `VITE_BROWSER_MODE=true npx vite build --base=./`.
+
 ## 1. Project Title & Overview
 **Application Name:** Safe Customer Support RAG Chatbot  
 **Identity:** AI Customer Support Assistant  

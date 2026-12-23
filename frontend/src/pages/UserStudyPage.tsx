@@ -350,7 +350,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                 AI Safety Testing Lab — 8 Core Guardrail Scenarios
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl leading-relaxed">
-                Execute controlled test cases against SafeSupport AI's multi-layered guardrail pipeline (Input Guard, Prompt Guard, Output Consistency Guard, Confidence Guard, and Human Escalation). All evaluations execute through live production endpoints.
+                Execute controlled test cases against SafeSupport AI's multi-layered guardrail pipeline (Input Guard, Prompt Guard, Output Consistency Guard, Confidence Guard, and Human Escalation). The tests use the same rules as the chat.
               </p>
             </div>
 
@@ -648,10 +648,10 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-left text-xs max-w-xl mx-auto space-y-2">
                 <div className="font-semibold text-slate-800 flex items-center gap-1.5">
                   <BarChart2 className="w-4 h-4 text-teal-600" />
-                  <span>Comparative A/B Research Insights</span>
+                  <span>How A and B are compared</span>
                 </div>
                 <p className="text-slate-600 leading-relaxed">
-                  In empirical trials, users without evidence citations (Condition A) exhibit an error catch rate of ~28.5% due to <strong>automation bias</strong>. In Condition B, calibrated uncertainty and direct quote inspection increase error detection to ~82.0%+.
+                  The Dashboard compares the errors caught in Condition A and Condition B, from the answers given in this Safety Lab. It shows no result until both have been tried.
                 </p>
               </div>
 

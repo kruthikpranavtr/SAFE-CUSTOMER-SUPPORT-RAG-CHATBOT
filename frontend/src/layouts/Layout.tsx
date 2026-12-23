@@ -12,6 +12,7 @@ import {
   X,
   Languages
 } from 'lucide-react';
+import { BROWSER_MODE } from '../services/api';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -170,6 +171,11 @@ export const Layout: React.FC<LayoutProps> = ({
       </header>
 
       {/* Main Content Area */}
+      {BROWSER_MODE && (
+        <p className="bg-teal-50 border-b border-teal-100 text-teal-800 text-xs text-center px-4 py-2">
+          Public demo of a fictional company. Answers come only from its policy documents, inside this browser. Nothing you type is sent anywhere.
+        </p>
+      )}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col">
         {children}
       </main>

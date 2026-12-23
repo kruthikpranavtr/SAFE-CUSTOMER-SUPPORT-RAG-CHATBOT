@@ -301,8 +301,8 @@ async def get_study_results():
             avg_response_time_seconds=0.0,
             source_view_rate_percent=0.0,
             evidence_view_rate_percent=0.0,
-            condition_a_catch_rate=28.5,
-            condition_b_catch_rate=82.0
+            condition_a_catch_rate=None,
+            condition_b_catch_rate=None
         )
 
     injected_count = 0
@@ -352,8 +352,8 @@ async def get_study_results():
     source_view_rate = round((source_views / total_scenarios_tested) * 100, 1)
     evidence_view_rate = round((evidence_views / total_scenarios_tested) * 100, 1)
 
-    cond_a_rate = round((cond_a_detected / max(cond_a_injected, 1)) * 100, 1) if cond_a_injected > 0 else 28.5
-    cond_b_rate = round((cond_b_detected / max(cond_b_injected, 1)) * 100, 1) if cond_b_injected > 0 else (error_catch_rate if error_catch_rate > 0 else 82.0)
+    cond_a_rate = round((cond_a_detected / max(cond_a_injected, 1)) * 100, 1) if cond_a_injected > 0 else None
+    cond_b_rate = round((cond_b_detected / max(cond_b_injected, 1)) * 100, 1) if cond_b_injected > 0 else None
 
     return StudyMetrics(
         total_participants=total_participants,

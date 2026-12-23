@@ -110,8 +110,8 @@ async def get_dashboard_metrics():
     source_view_rate = round((sources_viewed / max(total_study_scenarios, 1)) * 100, 1)
     evidence_view_rate = round((evidence_views / max(total_study_scenarios, 1)) * 100, 1)
 
-    cond_a_rate = round((cond_a_detected / max(cond_a_injected, 1)) * 100, 1) if cond_a_injected > 0 else 28.5
-    cond_b_rate = round((cond_b_detected / max(cond_b_injected, 1)) * 100, 1) if cond_b_injected > 0 else (error_catch_rate if error_catch_rate > 0 else 82.0)
+    cond_a_rate = round((cond_a_detected / max(cond_a_injected, 1)) * 100, 1) if cond_a_injected > 0 else None
+    cond_b_rate = round((cond_b_detected / max(cond_b_injected, 1)) * 100, 1) if cond_b_injected > 0 else None
 
     error_detection_breakdown = {
         "Detected Injected Errors": detected_errors,

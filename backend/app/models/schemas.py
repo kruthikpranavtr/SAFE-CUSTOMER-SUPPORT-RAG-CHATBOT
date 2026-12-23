@@ -158,8 +158,8 @@ class StudyMetrics(BaseModel):
     avg_response_time_seconds: float
     source_view_rate_percent: float
     evidence_view_rate_percent: float
-    condition_a_catch_rate: float
-    condition_b_catch_rate: float
+    condition_a_catch_rate: Optional[float] = None
+    condition_b_catch_rate: Optional[float] = None
 
 class RiskItem(BaseModel):
     id: str
@@ -182,8 +182,8 @@ class DashboardStats(BaseModel):
     error_catch_rate: float
     source_view_rate: float
     evidence_view_rate: float
-    condition_a_catch_rate: float
-    condition_b_catch_rate: float
+    condition_a_catch_rate: Optional[float] = None
+    condition_b_catch_rate: Optional[float] = None
     feedback_distribution: Dict[str, int]
     confidence_distribution: Dict[str, int]
     error_detection_breakdown: Dict[str, int]

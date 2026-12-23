@@ -60,6 +60,10 @@ export const DashboardPage: React.FC = () => {
     );
   }
 
+  const difference = stats.condition_a_catch_rate === null || stats.condition_b_catch_rate === null
+    ? null
+    : stats.condition_b_catch_rate - stats.condition_a_catch_rate;
+
   const helpfulPercentage = stats.total_feedback > 0
     ? Math.round((stats.helpful_responses / stats.total_feedback) * 100)
     : 0;
@@ -206,9 +210,9 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div className="text-xs text-right">
             <span className="text-emerald-400 font-bold text-sm block">
-              +{(stats.condition_b_catch_rate - stats.condition_a_catch_rate).toFixed(1)}% Improvement
+              {difference === null ? 'Not measured yet' : `${difference >= 0 ? '+' : ''}${difference.toFixed(1)} points for B`}
             </span>
-            <span className="text-[11px] text-slate-400">Reduced automation bias</span>
+            <span className="text-[11px] text-slate-400">{difference === null ? 'Finish the Safety Lab study in A and B' : 'From the answers given in the Safety Lab'}</span>
           </div>
         </div>
 
@@ -217,16 +221,16 @@ export const DashboardPage: React.FC = () => {
           <div className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-2">
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-blue-300">Condition A: Baseline Black-box Chatbot</span>
-              <span className="font-mono font-bold text-blue-200">{stats.condition_a_catch_rate}% Catch Rate</span>
+              <span className="font-mono font-bold text-blue-200">{stats.condition_a_catch_rate === null ? 'No answers yet' : `${stats.condition_a_catch_rate}% Catch Rate`}</span>
             </div>
             <div className="w-full bg-white/10 h-3 rounded-full overflow-hidden">
               <div
                 className="bg-blue-500 h-full transition-all duration-700"
-                style={{ width: `${Math.min(stats.condition_a_catch_rate, 100)}%` }}
+                style={{ width: `${Math.min(stats.condition_a_catch_rate || 0, 100)}%` }}
               ></div>
             </div>
             <p className="text-[11px] text-slate-300 leading-relaxed">
-              Without prominent evidence or calibration badges, overreliance causes users to accept ~71.5% of injected errors.
+              Participants see only the answer, without evidence or a confidence label.
             </p>
           </div>
 
@@ -234,16 +238,16 @@ export const DashboardPage: React.FC = () => {
           <div className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-2">
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-emerald-300">Condition B: SafeSupport AI (Evidence-Grounded RAG)</span>
-              <span className="font-mono font-bold text-emerald-200">{stats.condition_b_catch_rate}% Catch Rate</span>
+              <span className="font-mono font-bold text-emerald-200">{stats.condition_b_catch_rate === null ? 'No answers yet' : `${stats.condition_b_catch_rate}% Catch Rate`}</span>
             </div>
             <div className="w-full bg-white/10 h-3 rounded-full overflow-hidden">
               <div
                 className="bg-emerald-500 h-full transition-all duration-700"
-                style={{ width: `${Math.min(stats.condition_b_catch_rate, 100)}%` }}
+                style={{ width: `${Math.min(stats.condition_b_catch_rate || 0, 100)}%` }}
               ></div>
             </div>
             <p className="text-[11px] text-slate-300 leading-relaxed">
-              Direct evidence quotes, uncertainty indicators, and non-anthropomorphic styling elevate error detection to ~{stats.condition_b_catch_rate}%.
+              Participants also see quotes from the documents and a confidence label.
             </p>
           </div>
         </div>

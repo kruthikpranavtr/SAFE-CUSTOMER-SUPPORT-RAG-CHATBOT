@@ -37,6 +37,8 @@ jobs:
           node-version: 22
       - name: Build frontend
         working-directory: frontend
+        env:
+          VITE_BROWSER_MODE: 'true'  # GitHub Pages has no server
         run: |
           npm ci
           npx vite build --base=./

@@ -16,6 +16,7 @@ import {
   GuardrailEvent,
   GuardrailTestResponse
 } from '../types';
+import { browserApi } from './browserApi';
 
 const API_BASE = '/api';
 
@@ -33,7 +34,10 @@ async function handleResponse<T>(res: Response): Promise<T> {
   return res.json();
 }
 
-export const api = {
+// The public GitHub Pages site is built with VITE_BROWSER_MODE=true because it has no server
+export const BROWSER_MODE = import.meta.env.VITE_BROWSER_MODE === 'true';
+
+const serverApi = {
   // Chat
   async sendMessage(message: string, sessionId?: string, language: string = 'en'): Promise<ChatMessage> {
     const res = await fetch(`${API_BASE}/chat`, {
@@ -235,3 +239,5 @@ export const api = {
     return handleResponse<{ status: string; app: string; llm_provider: string; vector_db: string }>(res);
   }
 };
+
+export const api: typeof serverApi = BROWSER_MODE ? browserApi : serverApi;
