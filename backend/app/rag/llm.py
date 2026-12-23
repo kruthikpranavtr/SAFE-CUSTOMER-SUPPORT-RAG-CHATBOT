@@ -113,8 +113,11 @@ class LLMService:
             "model": settings.LLM_MODEL,
             "messages": messages,
             "temperature": 0.1,
-            "max_tokens": 500
+            "max_completion_tokens": 500
         }
+        if not settings.LLM_MODEL.startswith("gpt-4"):
+            # The answer only restates the documents. Newer models accept a temperature only without reasoning.
+            payload["reasoning_effort"] = "none"
         
         headers = {"Authorization": f"Bearer {self.openai_key}"}
         async with httpx.AsyncClient(timeout=15.0) as client:

@@ -207,7 +207,7 @@ LLM_PROVIDER="local"
 # Optional External API Keys:
 GEMINI_API_KEY=""
 OPENAI_API_KEY=""
-LLM_MODEL="gpt-4o-mini"
+LLM_MODEL="gpt-6-luna"
 GEMINI_MODEL="gemini-3.8-flash"
 
 # Safety & Retrieval Settings
