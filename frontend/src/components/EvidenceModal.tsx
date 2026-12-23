@@ -23,19 +23,19 @@ export const EvidenceModal: React.FC<EvidenceModalProps> = ({
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-700 to-indigo-800 px-6 py-5 text-white flex items-center justify-between">
+        <div className="bg-gradient-to-r from-teal-700 to-teal-800 px-6 py-5 text-white flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="p-2 bg-white/10 rounded-xl backdrop-blur-md">
-              <Sparkles className="w-5 h-5 text-blue-200" />
+              <Sparkles className="w-5 h-5 text-teal-200" />
             </div>
             <div>
               <h3 className="font-semibold text-lg flex items-center gap-2">
                 Why this answer?
-                <span className="text-xs font-normal px-2.5 py-0.5 rounded-full bg-white/20 text-blue-100">
+                <span className="text-xs font-normal px-2.5 py-0.5 rounded-full bg-white/20 text-teal-100">
                   Evidence Inspector
                 </span>
               </h3>
-              <p className="text-xs text-blue-200">
+              <p className="text-xs text-teal-200">
                 Ground truth citations retrieved by our RAG verification engine
               </p>
             </div>
@@ -54,8 +54,8 @@ export const EvidenceModal: React.FC<EvidenceModalProps> = ({
             <span className="text-slate-500 font-medium">Calibrated Confidence:</span>
             <span className={`font-semibold px-2 py-0.5 rounded-md ${
               confidence === 'High' ? 'bg-emerald-100 text-emerald-800' :
-              confidence === 'Moderate' ? 'bg-amber-100 text-amber-800' :
-              confidence === 'Low' ? 'bg-orange-100 text-orange-800' :
+              confidence === 'Moderate' ? 'bg-blue-100 text-blue-800' :
+              confidence === 'Low' ? 'bg-blue-100 text-blue-800' :
               'bg-rose-100 text-rose-800'
             }`}>
               {confidence || 'Moderate'}
@@ -80,7 +80,7 @@ export const EvidenceModal: React.FC<EvidenceModalProps> = ({
         <div className="p-6 max-h-[60vh] overflow-y-auto space-y-4">
           {evidenceItems.length === 0 ? (
             <div className="text-center py-10">
-              <ShieldAlert className="w-10 h-10 text-amber-500 mx-auto mb-2 opacity-80" />
+              <ShieldAlert className="w-10 h-10 text-blue-500 mx-auto mb-2 opacity-80" />
               <p className="text-sm font-medium text-slate-700">No Direct Document Citations</p>
               <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
                 The question did not match official policy records with sufficient similarity, preventing hallucinated assertions.
@@ -90,29 +90,29 @@ export const EvidenceModal: React.FC<EvidenceModalProps> = ({
             evidenceItems.map((item, index) => (
               <div
                 key={index}
-                className="bg-slate-50 rounded-xl p-4 border border-slate-200 hover:border-blue-300 transition-colors"
+                className="bg-slate-50 rounded-xl p-4 border border-slate-200 hover:border-teal-300 transition-colors"
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center space-x-2">
-                    <FileText className="w-4 h-4 text-blue-600" />
+                    <FileText className="w-4 h-4 text-teal-600" />
                     <span className="text-sm font-semibold text-slate-800">
                       {item.document_name}
                     </span>
-                    <span className="text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-medium border border-blue-200">
+                    <span className="text-xs px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-medium border border-teal-200">
                       Page {item.page_number}
                     </span>
                   </div>
 
                   <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${
                     item.relevance === 'High' ? 'bg-emerald-100 text-emerald-800' :
-                    item.relevance === 'Medium' ? 'bg-amber-100 text-amber-800' :
+                    item.relevance === 'Medium' ? 'bg-blue-100 text-blue-800' :
                     'bg-slate-200 text-slate-700'
                   }`}>
                     {item.relevance} Relevance ({(item.similarity_score * 100).toFixed(0)}%)
                   </span>
                 </div>
 
-                <blockquote className="text-xs text-slate-700 italic border-l-2 border-blue-400 pl-3 py-1 my-2 bg-white rounded-r">
+                <blockquote className="text-xs text-slate-700 italic border-l-2 border-teal-400 pl-3 py-1 my-2 bg-white rounded-r">
                   "{item.quote}"
                 </blockquote>
               </div>

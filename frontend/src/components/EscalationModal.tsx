@@ -83,14 +83,14 @@ export const EscalationModal: React.FC<EscalationModalProps> = ({
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="bg-gradient-to-r from-amber-600 to-orange-700 px-6 py-5 text-white flex items-center justify-between">
+        <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-5 text-white flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="p-2 bg-white/10 rounded-xl backdrop-blur-md">
-              <UserCheck className="w-5 h-5 text-amber-100" />
+              <UserCheck className="w-5 h-5 text-blue-100" />
             </div>
             <div>
               <h3 className="font-semibold text-lg">Human Support Escalation</h3>
-              <p className="text-xs text-amber-100">
+              <p className="text-xs text-blue-100">
                 Connect with a human customer support specialist
               </p>
             </div>
@@ -131,7 +131,7 @@ export const EscalationModal: React.FC<EscalationModalProps> = ({
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500 font-medium">Status:</span>
-                <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">
+                <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">
                   {submittedEscalation.status}
                 </span>
               </div>
@@ -173,7 +173,7 @@ export const EscalationModal: React.FC<EscalationModalProps> = ({
                   placeholder="e.g. John Doe"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -187,7 +187,7 @@ export const EscalationModal: React.FC<EscalationModalProps> = ({
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             </div>
@@ -199,7 +199,7 @@ export const EscalationModal: React.FC<EscalationModalProps> = ({
               <select
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white"
+                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
               >
                 <option value="Need human assistance">Need human assistance</option>
                 <option value="AI answer seems incorrect">AI answer seems incorrect / contested</option>
@@ -219,7 +219,7 @@ export const EscalationModal: React.FC<EscalationModalProps> = ({
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="Describe your inquiry for the human specialist..."
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
@@ -241,7 +241,7 @@ export const EscalationModal: React.FC<EscalationModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 text-xs font-medium bg-amber-600 hover:bg-amber-700 text-white rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                className="px-4 py-2 text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span>Submitting...</span>

@@ -24,7 +24,7 @@ export const SourceModal: React.FC<SourceModalProps> = ({ source, onClose }) => 
         {/* Header */}
         <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-blue-100 text-blue-700 rounded-lg">
+            <div className="p-2 bg-teal-100 text-teal-700 rounded-lg">
               <FileText className="w-5 h-5" />
             </div>
             <div>
@@ -43,21 +43,21 @@ export const SourceModal: React.FC<SourceModalProps> = ({ source, onClose }) => 
         </div>
 
         {/* Confidence & Match Details */}
-        <div className="px-6 py-3 bg-blue-50/50 border-b border-blue-100 flex items-center justify-between text-xs">
-          <div className="flex items-center space-x-2 text-blue-800 font-medium">
-            <BookOpen className="w-4 h-4 text-blue-600" />
+        <div className="px-6 py-3 bg-teal-50/50 border-b border-teal-100 flex items-center justify-between text-xs">
+          <div className="flex items-center space-x-2 text-teal-800 font-medium">
+            <BookOpen className="w-4 h-4 text-teal-600" />
             <span>Retrieved Company Context Snippet</span>
           </div>
           <div className="flex items-center space-x-2">
             <span className="text-slate-500">Relevance Match:</span>
-            <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold font-mono">
+            <span className="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-semibold font-mono">
               {(source.similarity_score * 100).toFixed(0)}%
             </span>
           </div>
         </div>
 
         {/* Content Area */}
-        <div className="p-6 overflow-y-auto flex-1 font-mono text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50/30 whitespace-pre-wrap selection:bg-yellow-200">
+        <div className="p-6 overflow-y-auto flex-1 font-mono text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50/30 whitespace-pre-wrap selection:bg-blue-200">
           {source.content_snippet}
         </div>
 
@@ -85,7 +85,7 @@ export const SourceModal: React.FC<SourceModalProps> = ({ source, onClose }) => 
             </button>
             <button
               onClick={onClose}
-              className="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 transition"
+              className="px-4 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-medium hover:bg-teal-700 transition"
             >
               Close
             </button>

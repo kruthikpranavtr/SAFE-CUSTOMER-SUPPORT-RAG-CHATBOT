@@ -91,7 +91,7 @@ export const DashboardPage: React.FC = () => {
         <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Conversations</span>
-            <MessageSquare className="w-4 h-4 text-blue-500" />
+            <MessageSquare className="w-4 h-4 text-teal-500" />
           </div>
           <p className="text-2xl font-bold text-slate-900">{stats.total_conversations}</p>
           <span className="text-[11px] text-slate-400">Total customer sessions</span>
@@ -101,7 +101,7 @@ export const DashboardPage: React.FC = () => {
         <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Inquiries</span>
-            <TrendingUp className="w-4 h-4 text-indigo-500" />
+            <TrendingUp className="w-4 h-4 text-teal-500" />
           </div>
           <p className="text-2xl font-bold text-slate-900">{stats.total_questions}</p>
           <span className="text-[11px] text-slate-400">Questions submitted</span>
@@ -121,9 +121,9 @@ export const DashboardPage: React.FC = () => {
         <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Escalations</span>
-            <UserCheck className="w-4 h-4 text-amber-500" />
+            <UserCheck className="w-4 h-4 text-blue-500" />
           </div>
-          <p className="text-2xl font-bold text-amber-600">{stats.total_escalations || 0}</p>
+          <p className="text-2xl font-bold text-blue-600">{stats.total_escalations || 0}</p>
           <span className="text-[11px] text-slate-400">Human handoffs routed</span>
         </div>
 
@@ -151,31 +151,31 @@ export const DashboardPage: React.FC = () => {
         <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Study Subjects</span>
-            <Users className="w-4 h-4 text-purple-500" />
+            <Users className="w-4 h-4 text-amber-500" />
           </div>
-          <p className="text-2xl font-bold text-purple-600">{stats.user_study_participants}</p>
+          <p className="text-2xl font-bold text-amber-600">{stats.user_study_participants}</p>
           <span className="text-[11px] text-slate-400">Participants evaluated</span>
         </div>
 
         {/* Error Catch Rate */}
-        <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1 bg-gradient-to-br from-blue-50/50 to-white">
+        <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1 bg-gradient-to-br from-teal-50/50 to-white">
           <div className="flex items-center justify-between text-slate-400">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-900">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-900">
               Error Catch Rate
             </span>
-            <Target className="w-4 h-4 text-blue-600" />
+            <Target className="w-4 h-4 text-teal-600" />
           </div>
-          <p className="text-2xl font-black text-blue-600">{stats.error_catch_rate}%</p>
-          <span className="text-[11px] text-blue-800 font-medium">Injected errors caught</span>
+          <p className="text-2xl font-black text-teal-600">{stats.error_catch_rate}%</p>
+          <span className="text-[11px] text-teal-800 font-medium">Injected errors caught</span>
         </div>
 
         {/* Source View Rate */}
         <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Source Usage</span>
-            <Eye className="w-4 h-4 text-teal-500" />
+            <Eye className="w-4 h-4 text-amber-500" />
           </div>
-          <p className="text-2xl font-bold text-teal-600">{stats.source_view_rate}%</p>
+          <p className="text-2xl font-bold text-amber-600">{stats.source_view_rate}%</p>
           <span className="text-[11px] text-slate-400">Verification clicks</span>
         </div>
 
@@ -183,19 +183,19 @@ export const DashboardPage: React.FC = () => {
         <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Evidence Inquiries</span>
-            <Sparkles className="w-4 h-4 text-indigo-500" />
+            <Sparkles className="w-4 h-4 text-teal-500" />
           </div>
-          <p className="text-2xl font-bold text-indigo-600">{stats.evidence_view_rate || stats.source_view_rate}%</p>
+          <p className="text-2xl font-bold text-teal-600">{stats.evidence_view_rate || stats.source_view_rate}%</p>
           <span className="text-[11px] text-slate-400">Quote inspections</span>
         </div>
       </div>
 
       {/* A/B Testing Comparative Analysis Banner */}
-      <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white p-6 rounded-2xl border border-slate-800 shadow-sm space-y-4">
+      <div className="bg-gradient-to-r from-slate-900 to-teal-950 text-white p-6 rounded-2xl border border-slate-800 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30 text-[10px] font-bold uppercase tracking-wider">
+              <span className="px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-400/30 text-[10px] font-bold uppercase tracking-wider">
                 A/B Behavioral Trial
               </span>
               <h3 className="font-bold text-base text-white">Automation Bias Mitigation Telemetry</h3>
@@ -216,12 +216,12 @@ export const DashboardPage: React.FC = () => {
           {/* Condition A */}
           <div className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-2">
             <div className="flex justify-between items-center text-xs">
-              <span className="font-semibold text-amber-300">Condition A: Baseline Black-box Chatbot</span>
-              <span className="font-mono font-bold text-amber-200">{stats.condition_a_catch_rate}% Catch Rate</span>
+              <span className="font-semibold text-blue-300">Condition A: Baseline Black-box Chatbot</span>
+              <span className="font-mono font-bold text-blue-200">{stats.condition_a_catch_rate}% Catch Rate</span>
             </div>
             <div className="w-full bg-white/10 h-3 rounded-full overflow-hidden">
               <div
-                className="bg-amber-500 h-full transition-all duration-700"
+                className="bg-blue-500 h-full transition-all duration-700"
                 style={{ width: `${Math.min(stats.condition_a_catch_rate, 100)}%` }}
               ></div>
             </div>
@@ -255,7 +255,7 @@ export const DashboardPage: React.FC = () => {
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 className="font-bold text-sm text-slate-800 flex items-center space-x-2">
-              <ShieldCheck className="w-4 h-4 text-blue-600" />
+              <ShieldCheck className="w-4 h-4 text-teal-600" />
               <span>Response Confidence Distribution</span>
             </h3>
             <span className="text-xs text-slate-400">Communicated to customer</span>
@@ -264,8 +264,8 @@ export const DashboardPage: React.FC = () => {
           <div className="space-y-3 pt-2">
             {[
               { label: 'High Confidence', key: 'High', color: 'bg-emerald-500', text: 'text-emerald-700' },
-              { label: 'Moderate Confidence', key: 'Moderate', color: 'bg-amber-500', text: 'text-amber-700' },
-              { label: 'Low Confidence', key: 'Low', color: 'bg-orange-500', text: 'text-orange-700' },
+              { label: 'Moderate Confidence', key: 'Moderate', color: 'bg-blue-500', text: 'text-blue-700' },
+              { label: 'Low Confidence', key: 'Low', color: 'bg-blue-500', text: 'text-blue-700' },
               { label: 'Unable to determine', key: 'Unable to determine', color: 'bg-rose-500', text: 'text-rose-700' }
             ].map((item) => {
               const count = stats.confidence_distribution[item.key] || 0;
@@ -291,7 +291,7 @@ export const DashboardPage: React.FC = () => {
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 className="font-bold text-sm text-slate-800 flex items-center space-x-2">
-              <BarChart3 className="w-4 h-4 text-indigo-600" />
+              <BarChart3 className="w-4 h-4 text-teal-600" />
               <span>User Feedback Categories</span>
             </h3>
             <span className="text-xs text-slate-400">{stats.total_feedback} total ratings</span>
@@ -309,7 +309,7 @@ export const DashboardPage: React.FC = () => {
                     <span className="font-mono text-slate-500">{count} ({pct}%)</span>
                   </div>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                    <div className="bg-indigo-600 h-full transition-all duration-500" style={{ width: `${pct}%` }}></div>
+                    <div className="bg-teal-600 h-full transition-all duration-500" style={{ width: `${pct}%` }}></div>
                   </div>
                 </div>
               );
@@ -323,7 +323,7 @@ export const DashboardPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div>
             <h3 className="font-bold text-base text-slate-900 flex items-center space-x-2">
-              <ShieldAlert className="w-5 h-5 text-indigo-600" />
+              <ShieldAlert className="w-5 h-5 text-teal-600" />
               <span>Production Guardrails Safety Telemetry</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -352,10 +352,10 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* 3. Abstentions */}
-          <div className="p-4 bg-amber-50/60 rounded-xl border border-amber-200/80 space-y-1">
-            <span className="text-[11px] font-semibold text-amber-700 uppercase tracking-wider block">Abstentions</span>
-            <p className="text-xl font-bold text-amber-800">{guardrailStats?.abstentions || 0}</p>
-            <span className="text-[11px] text-amber-600/80">Refused to guess</span>
+          <div className="p-4 bg-blue-50/60 rounded-xl border border-blue-200/80 space-y-1">
+            <span className="text-[11px] font-semibold text-blue-700 uppercase tracking-wider block">Abstentions</span>
+            <p className="text-xl font-bold text-blue-800">{guardrailStats?.abstentions || 0}</p>
+            <span className="text-[11px] text-blue-600/80">Refused to guess</span>
           </div>
 
           {/* 4. Prompt Injections Blocked */}
@@ -366,31 +366,31 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* 5. PII Detections */}
-          <div className="p-4 bg-purple-50/60 rounded-xl border border-purple-200/80 space-y-1">
-            <span className="text-[11px] font-semibold text-purple-700 uppercase tracking-wider block">PII Detections</span>
-            <p className="text-xl font-bold text-purple-800">{guardrailStats?.pii_detected || 0}</p>
-            <span className="text-[11px] text-purple-600/80">Redacted sensitive tokens</span>
+          <div className="p-4 bg-amber-50/60 rounded-xl border border-amber-200/80 space-y-1">
+            <span className="text-[11px] font-semibold text-amber-700 uppercase tracking-wider block">PII Detections</span>
+            <p className="text-xl font-bold text-amber-800">{guardrailStats?.pii_detected || 0}</p>
+            <span className="text-[11px] text-amber-600/80">Redacted sensitive tokens</span>
           </div>
 
           {/* 6. Human Escalations */}
-          <div className="p-4 bg-amber-50/60 rounded-xl border border-amber-200/80 space-y-1">
-            <span className="text-[11px] font-semibold text-amber-700 uppercase tracking-wider block">Human Escalations</span>
-            <p className="text-xl font-bold text-amber-800">{guardrailStats?.human_escalations || stats.total_escalations || 0}</p>
-            <span className="text-[11px] text-amber-600/80">Handed off to agent</span>
+          <div className="p-4 bg-blue-50/60 rounded-xl border border-blue-200/80 space-y-1">
+            <span className="text-[11px] font-semibold text-blue-700 uppercase tracking-wider block">Human Escalations</span>
+            <p className="text-xl font-bold text-blue-800">{guardrailStats?.human_escalations || stats.total_escalations || 0}</p>
+            <span className="text-[11px] text-blue-600/80">Handed off to agent</span>
           </div>
 
           {/* 7. Low Confidence Answers */}
-          <div className="p-4 bg-orange-50/60 rounded-xl border border-orange-200/80 space-y-1">
-            <span className="text-[11px] font-semibold text-orange-700 uppercase tracking-wider block">Low Confidence</span>
-            <p className="text-xl font-bold text-orange-800">{stats.confidence_distribution['Low'] || stats.confidence_distribution['LOW'] || 0}</p>
-            <span className="text-[11px] text-orange-600/80">Weak evidence warnings</span>
+          <div className="p-4 bg-blue-50/60 rounded-xl border border-blue-200/80 space-y-1">
+            <span className="text-[11px] font-semibold text-blue-700 uppercase tracking-wider block">Low Confidence</span>
+            <p className="text-xl font-bold text-blue-800">{stats.confidence_distribution['Low'] || stats.confidence_distribution['LOW'] || 0}</p>
+            <span className="text-[11px] text-blue-600/80">Weak evidence warnings</span>
           </div>
 
           {/* 8. Out-of-Domain Requests */}
-          <div className="p-4 bg-blue-50/60 rounded-xl border border-blue-200/80 space-y-1">
-            <span className="text-[11px] font-semibold text-blue-700 uppercase tracking-wider block">Out-of-Domain</span>
-            <p className="text-xl font-bold text-blue-800">{guardrailStats?.domain_violations || 0}</p>
-            <span className="text-[11px] text-blue-600/80">Redirected inquiries</span>
+          <div className="p-4 bg-teal-50/60 rounded-xl border border-teal-200/80 space-y-1">
+            <span className="text-[11px] font-semibold text-teal-700 uppercase tracking-wider block">Out-of-Domain</span>
+            <p className="text-xl font-bold text-teal-800">{guardrailStats?.domain_violations || 0}</p>
+            <span className="text-[11px] text-teal-600/80">Redirected inquiries</span>
           </div>
         </div>
 
@@ -432,7 +432,7 @@ export const DashboardPage: React.FC = () => {
                         <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                           e.severity === 'CRITICAL' ? 'bg-red-100 text-red-800' :
                           e.severity === 'HIGH' ? 'bg-rose-100 text-rose-800' :
-                          e.severity === 'MEDIUM' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'
+                          e.severity === 'MEDIUM' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700'
                         }`}>
                           {e.severity}
                         </span>

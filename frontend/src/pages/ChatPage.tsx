@@ -354,15 +354,15 @@ export const ChatPage: React.FC<ChatPageProps> = ({
       );
     } else if (confUpper.includes('MEDIUM') || confUpper.includes('MODERATE')) {
       return (
-        <div className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
-          <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+        <div className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+          <AlertCircle className="w-3.5 h-3.5 text-blue-600" />
           <span>Evidence Support: MEDIUM</span>
         </div>
       );
     } else if (confUpper.includes('LOW')) {
       return (
-        <div className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-orange-700 border border-orange-200">
-          <AlertTriangle className="w-3.5 h-3.5 text-orange-600" />
+        <div className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+          <AlertTriangle className="w-3.5 h-3.5 text-blue-600" />
           <span>Evidence Support: LOW</span>
         </div>
       );
@@ -415,7 +415,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
         {/* New Chat Button */}
         <button
           onClick={startNewChat}
-          className="w-full flex items-center justify-center space-x-2 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/10 transition"
+          className="w-full flex items-center justify-center space-x-2 py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs shadow-md shadow-teal-500/10 transition"
         >
           <PlusCircle className="w-4 h-4" />
           <span>+ New Customer Inquiry</span>
@@ -432,7 +432,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                 type="button"
                 onClick={() => onLanguageChange('en')}
                 className={`px-2.5 py-0.5 rounded font-medium ${
-                  language === 'en' ? 'bg-blue-100 text-blue-700 font-bold' : 'text-slate-500 hover:bg-slate-100'
+                  language === 'en' ? 'bg-teal-100 text-teal-700 font-bold' : 'text-slate-500 hover:bg-slate-100'
                 }`}
               >
                 EN
@@ -441,7 +441,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                 type="button"
                 onClick={() => onLanguageChange('ta')}
                 className={`px-2.5 py-0.5 rounded font-medium ${
-                  language === 'ta' ? 'bg-blue-100 text-blue-700 font-bold' : 'text-slate-500 hover:bg-slate-100'
+                  language === 'ta' ? 'bg-teal-100 text-teal-700 font-bold' : 'text-slate-500 hover:bg-slate-100'
                 }`}
               >
                 தமிழ்
@@ -451,12 +451,12 @@ export const ChatPage: React.FC<ChatPageProps> = ({
         )}
 
         {/* Automation Bias / Safety Mitigation Box */}
-        <div className="p-3.5 bg-amber-50/70 border border-amber-200/80 rounded-2xl text-xs text-amber-900 space-y-1.5">
-          <div className="flex items-center space-x-2 font-semibold text-amber-950">
-            <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
+        <div className="p-3.5 bg-blue-50/70 border border-blue-200/80 rounded-2xl text-xs text-blue-900 space-y-1.5">
+          <div className="flex items-center space-x-2 font-semibold text-blue-950">
+            <ShieldAlert className="w-4 h-4 text-blue-600 shrink-0" />
             <span>Automation Bias Warning</span>
           </div>
-          <p className="text-[11px] leading-relaxed text-amber-800">
+          <p className="text-[11px] leading-relaxed text-blue-800">
             AI answers may contain errors. Always inspect cited sources before making binding decisions.
           </p>
         </div>
@@ -490,7 +490,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search conversations..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500"
             />
           </div>
 
@@ -502,7 +502,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                   type="checkbox"
                   checked={filteredSessions.length > 0 && selectedSessionIds.size === filteredSessions.length}
                   onChange={toggleSelectAll}
-                  className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-3.5 w-3.5 cursor-pointer"
+                  className="rounded border-slate-300 text-teal-600 focus:ring-teal-500 h-3.5 w-3.5 cursor-pointer"
                 />
                 <span className="text-[11px] text-slate-600 font-medium">
                   {selectedSessionIds.size > 0
@@ -552,9 +552,9 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                           key={s.id}
                           className={`group w-full px-2 py-1.5 rounded-xl text-xs transition flex items-center space-x-2 border ${
                             isCurrent
-                              ? 'bg-blue-50 text-blue-700 border-blue-200 font-semibold'
+                              ? 'bg-teal-50 text-teal-700 border-teal-200 font-semibold'
                               : isSelected
-                              ? 'bg-slate-100 text-slate-800 border-blue-200'
+                              ? 'bg-slate-100 text-slate-800 border-teal-200'
                               : 'text-slate-600 border-transparent hover:bg-slate-50'
                           }`}
                         >
@@ -563,7 +563,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                             checked={isSelected}
                             onChange={(e) => toggleSelectSession(s.id, e as any)}
                             onClick={(e) => e.stopPropagation()}
-                            className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-3.5 w-3.5 shrink-0 cursor-pointer"
+                            className="rounded border-slate-300 text-teal-600 focus:ring-teal-500 h-3.5 w-3.5 shrink-0 cursor-pointer"
                           />
 
                           {isEditing ? (
@@ -575,7 +575,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                                 type="text"
                                 value={editingTitle}
                                 onChange={(e) => setEditingTitle(e.target.value)}
-                                className="flex-1 px-1.5 py-0.5 text-xs rounded border border-blue-300 bg-white"
+                                className="flex-1 px-1.5 py-0.5 text-xs rounded border border-teal-300 bg-white"
                                 autoFocus
                               />
                               <button
@@ -633,7 +633,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
         {/* Chat Header */}
         <div className="px-6 py-3.5 border-b border-slate-200 bg-slate-50/60 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shadow-inner">
+            <div className="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shadow-inner">
               <Bot className="w-5 h-5" />
             </div>
             <div>
@@ -656,7 +656,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
             {currentSessionSummary && (
               <button
                 onClick={() => setShowSummaryModal(true)}
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition"
+                className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-semibold transition"
                 title="View Compact Conversation Summary"
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -673,9 +673,9 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                   lastAiAnswer: lastAi?.content || ''
                 });
               }}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition"
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-semibold transition"
             >
-              <UserCheck className="w-3.5 h-3.5 text-amber-700" />
+              <UserCheck className="w-3.5 h-3.5 text-blue-700" />
               <span>Contact Human Support</span>
             </button>
           </div>
@@ -686,7 +686,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
           {messages.length === 0 ? (
             /* ===================== WELCOME SCREEN (SECTION 45) ===================== */
             <div className="h-full flex flex-col items-center justify-center text-center max-w-lg mx-auto py-8 space-y-6 animate-fadeIn">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/20">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-teal-600 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-teal-500/20">
                 <Bot className="w-7 h-7" />
               </div>
               <div className="space-y-1">
@@ -706,9 +706,9 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                     <button
                       key={cat.id}
                       onClick={() => handleSendMessage(cat.sample)}
-                      className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 border border-slate-200 text-slate-700 text-xs font-medium transition"
+                      className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200 border border-slate-200 text-slate-700 text-xs font-medium transition"
                     >
-                      <Icon className="w-3.5 h-3.5 text-blue-600" />
+                      <Icon className="w-3.5 h-3.5 text-teal-600" />
                       <span>{cat.label}</span>
                     </button>
                   );
@@ -725,10 +725,10 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                     <button
                       key={idx}
                       onClick={() => handleSendMessage(q)}
-                      className="p-3 rounded-xl text-xs border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 text-slate-700 transition flex items-start justify-between group shadow-sm bg-white"
+                      className="p-3 rounded-xl text-xs border border-slate-200 hover:border-teal-300 hover:bg-teal-50/50 text-slate-700 transition flex items-start justify-between group shadow-sm bg-white"
                     >
                       <span className="font-medium text-slate-800 leading-snug">{q}</span>
-                      <Sparkles className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500 shrink-0 ml-1.5 mt-0.5" />
+                      <Sparkles className="w-3.5 h-3.5 text-slate-400 group-hover:text-teal-500 shrink-0 ml-1.5 mt-0.5" />
                     </button>
                   ))}
                 </div>
@@ -745,12 +745,12 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                 return (
                   <div key={msg.id} className="flex items-start justify-end space-x-2 animate-fadeIn">
                     <div className="space-y-1 text-right">
-                      <div className="max-w-xl bg-blue-600 text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-sm text-xs sm:text-sm leading-relaxed text-left">
+                      <div className="max-w-xl bg-teal-600 text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-sm text-xs sm:text-sm leading-relaxed text-left">
                         {msg.content}
                       </div>
                       <span className="text-[10px] text-slate-400 block px-1">{timeStr}</span>
                     </div>
-                    <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
                       <User className="w-4 h-4" />
                     </div>
                   </div>
@@ -760,7 +760,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
               return (
                 <div key={msg.id} className="flex items-start space-x-3 animate-fadeIn">
                   <div className="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 border border-slate-200 mt-1 shadow-sm">
-                    <Bot className="w-4 h-4 text-blue-600" />
+                    <Bot className="w-4 h-4 text-teal-600" />
                   </div>
                   <div className="max-w-2xl w-full bg-slate-50/90 border border-slate-200 rounded-2xl rounded-tl-none p-4 sm:p-5 shadow-sm space-y-4">
                     {/* Assistant Header & Confidence Pill */}
@@ -789,19 +789,19 @@ export const ChatPage: React.FC<ChatPageProps> = ({
 
                     {/* Action Confirmation Interactive Box (INFORM -> CONFIRM -> ACT) */}
                     {msg.action_confirmation && (
-                      <div className="p-3.5 bg-blue-50/90 border border-blue-200 rounded-xl space-y-2.5">
-                        <div className="flex items-center space-x-2 text-blue-950 font-semibold text-xs">
-                          <AlertCircle className="w-4 h-4 text-blue-600" />
+                      <div className="p-3.5 bg-teal-50/90 border border-teal-200 rounded-xl space-y-2.5">
+                        <div className="flex items-center space-x-2 text-teal-950 font-semibold text-xs">
+                          <AlertCircle className="w-4 h-4 text-teal-600" />
                           <span>Action Confirmation: {msg.action_confirmation.action_name}</span>
                         </div>
-                        <p className="text-xs text-blue-800 leading-relaxed">
+                        <p className="text-xs text-teal-800 leading-relaxed">
                           {msg.action_confirmation.confirmation_prompt}
                         </p>
                         <div className="flex items-center gap-2 pt-1">
                           <button
                             type="button"
                             onClick={() => handleSendMessage("Confirm Order Cancellation")}
-                            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm transition"
+                            className="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold shadow-sm transition"
                           >
                             Confirm {msg.action_confirmation.action_name}
                           </button>
@@ -818,9 +818,9 @@ export const ChatPage: React.FC<ChatPageProps> = ({
 
                     {/* Human Escalation Alert when Abstention or Low Evidence occurs */}
                     {msg.requires_human && (
-                      <div className="p-3 bg-amber-50/90 border border-amber-300/80 rounded-xl flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center space-x-2 text-xs text-amber-900">
-                          <UserCheck className="w-4 h-4 text-amber-700 shrink-0" />
+                      <div className="p-3 bg-blue-50/90 border border-blue-300/80 rounded-xl flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center space-x-2 text-xs text-blue-900">
+                          <UserCheck className="w-4 h-4 text-blue-700 shrink-0" />
                           <span>AI cannot safely verify this question. Would you like to contact human support?</span>
                         </div>
                         <button
@@ -831,7 +831,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                               lastAiAnswer: msg.content
                             });
                           }}
-                          className="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0 transition shadow-sm"
+                          className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0 transition shadow-sm"
                         >
                           Contact Human Support
                         </button>
@@ -851,9 +851,9 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                               confidence: msg.confidence,
                               score: msg.retrieval_score
                             })}
-                            className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold transition"
+                            className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-semibold transition"
                           >
-                            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                            <Sparkles className="w-3.5 h-3.5 text-teal-600" />
                             <span>View Evidence (Inspector)</span>
                           </button>
                         </div>
@@ -863,12 +863,12 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                             <button
                               key={idx}
                               onClick={() => setActiveSource(s)}
-                              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 text-xs font-medium transition group"
+                              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-teal-50 hover:border-teal-300 text-slate-700 text-xs font-medium transition group"
                             >
-                              <FileText className="w-3.5 h-3.5 text-blue-500" />
+                              <FileText className="w-3.5 h-3.5 text-teal-500" />
                               <span className="truncate max-w-[180px]">{s.document_name}</span>
                               <span className="text-[11px] text-slate-400">P.{s.page_number}</span>
-                              <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-blue-500" />
+                              <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-teal-500" />
                             </button>
                           ))}
                         </div>
@@ -877,13 +877,13 @@ export const ChatPage: React.FC<ChatPageProps> = ({
 
                     {/* Verification Notice Warning */}
                     {msg.verification_notice && (
-                      <div className="p-3 bg-amber-50/80 border border-amber-200 rounded-xl text-xs text-amber-900 flex items-start space-x-2.5">
-                        <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                      <div className="p-3 bg-blue-50/80 border border-blue-200 rounded-xl text-xs text-blue-900 flex items-start space-x-2.5">
+                        <AlertTriangle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                         <div>
-                          <p className="font-semibold text-amber-950 text-[11px] uppercase tracking-wide">
+                          <p className="font-semibold text-blue-950 text-[11px] uppercase tracking-wide">
                             Verification Notice
                           </p>
-                          <p className="text-amber-900/90 text-xs mt-0.5">
+                          <p className="text-blue-900/90 text-xs mt-0.5">
                             {msg.verification_notice}
                           </p>
                         </div>
@@ -901,9 +901,9 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                             <button
                               key={idx}
                               onClick={() => handleSendMessage(s)}
-                              className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-blue-50/80 hover:bg-blue-100 text-blue-700 text-xs font-medium border border-blue-200 transition"
+                              className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-teal-50/80 hover:bg-teal-100 text-teal-700 text-xs font-medium border border-teal-200 transition"
                             >
-                              <Sparkles className="w-3 h-3 text-blue-500" />
+                              <Sparkles className="w-3 h-3 text-teal-500" />
                               <span>{s}</span>
                             </button>
                           ))}
@@ -955,7 +955,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                               lastAiAnswer: msg.content
                             });
                           }}
-                          className="inline-flex items-center space-x-1 text-slate-600 hover:text-amber-700 font-medium transition px-2 py-1"
+                          className="inline-flex items-center space-x-1 text-slate-600 hover:text-blue-700 font-medium transition px-2 py-1"
                         >
                           <UserCheck className="w-3.5 h-3.5" />
                           <span>Escalate</span>
@@ -1000,15 +1000,15 @@ export const ChatPage: React.FC<ChatPageProps> = ({
           {/* Realistic Typing Indicator (SECTION 41) */}
           {(isLoading || isRegenerating) && (
             <div className="flex items-start space-x-3 animate-fadeIn">
-              <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200 shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-200 shrink-0">
                 <Bot className="w-4 h-4" />
               </div>
               <div className="bg-slate-50 border border-slate-200 rounded-2xl rounded-tl-none p-3.5 text-xs text-slate-600 space-y-1">
-                <div className="flex items-center space-x-2 text-blue-700 font-medium">
+                <div className="flex items-center space-x-2 text-teal-700 font-medium">
                   <div className="flex space-x-1">
-                    <span className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
-                    <span className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
-                    <span className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"></span>
+                    <span className="w-2 h-2 bg-teal-600 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+                    <span className="w-2 h-2 bg-teal-600 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+                    <span className="w-2 h-2 bg-teal-600 rounded-full animate-bounce"></span>
                   </div>
                   <span>SafeSupport AI is retrieving verified policy evidence...</span>
                 </div>
@@ -1053,12 +1053,12 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                   : 'Ask a customer support question (e.g., refund policies, shipping times, warranty)...'
               }
               disabled={isLoading || isRegenerating}
-              className="flex-1 text-xs sm:text-sm px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-slate-50/50"
+              className="flex-1 text-xs sm:text-sm px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-slate-50/50"
             />
             <button
               type="submit"
               disabled={isLoading || isRegenerating || !inputValue.trim()}
-              className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-medium text-xs sm:text-sm transition flex items-center space-x-1.5 shadow-sm"
+              className="px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-medium text-xs sm:text-sm transition flex items-center space-x-1.5 shadow-sm"
             >
               <span>Send</span>
               <Send className="w-3.5 h-3.5" />
@@ -1121,7 +1121,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center space-x-2">
-                <BookOpen className="w-5 h-5 text-indigo-600" />
+                <BookOpen className="w-5 h-5 text-teal-600" />
                 <h3 className="font-bold text-sm text-slate-900">Compact Conversation Summary</h3>
               </div>
               <button

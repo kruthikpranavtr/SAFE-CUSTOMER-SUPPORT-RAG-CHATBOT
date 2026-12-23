@@ -59,7 +59,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
         {/* Header */}
         <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center space-x-2 text-slate-800">
-            <ThumbsDown className="w-5 h-5 text-amber-500" />
+            <ThumbsDown className="w-5 h-5 text-blue-500" />
             <h3 className="font-semibold text-base">Report AI Response Issue</h3>
           </div>
           <button
@@ -101,7 +101,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
                   key={r.id}
                   className={`flex items-center space-x-3 p-2.5 rounded-xl border text-xs cursor-pointer transition ${
                     selectedReason === r.id
-                      ? 'border-blue-500 bg-blue-50/60 text-blue-900 font-medium'
+                      ? 'border-teal-500 bg-teal-50/60 text-teal-900 font-medium'
                       : 'border-slate-200 hover:bg-slate-50 text-slate-700'
                   }`}
                 >
@@ -111,7 +111,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
                     value={r.id}
                     checked={selectedReason === r.id}
                     onChange={(e) => setSelectedReason(e.target.value)}
-                    className="text-blue-600 focus:ring-blue-500"
+                    className="text-teal-600 focus:ring-teal-500"
                   />
                   <span>{r.label}</span>
                 </label>
@@ -128,7 +128,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Explain what was incorrect or which source contradicted the response..."
                 rows={3}
-                className="w-full text-xs p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full text-xs p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
 
@@ -144,7 +144,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition shadow-sm disabled:opacity-50"
+                className="px-4 py-2 text-xs font-medium text-white bg-teal-600 hover:bg-teal-700 rounded-lg transition shadow-sm disabled:opacity-50"
               >
                 {isSubmitting ? 'Submitting...' : 'Submit Report'}
               </button>

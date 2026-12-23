@@ -23,21 +23,21 @@ export const AboutPage: React.FC<{ onNavigateToChat: () => void; onNavigateToStu
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-10">
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-900 text-white p-8 sm:p-10 rounded-3xl shadow-xl relative overflow-hidden space-y-4">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-semibold uppercase tracking-wider">
+      <div className="bg-gradient-to-br from-slate-900 via-teal-950 to-teal-900 text-white p-8 sm:p-10 rounded-3xl shadow-xl relative overflow-hidden space-y-4">
+        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs font-semibold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Responsible AI Engineering</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
           SafeSupport AI — Evidence-Based Customer Support
         </h1>
-        <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-2xl">
+        <p className="text-sm sm:text-base text-teal-100/90 leading-relaxed max-w-2xl">
           A full-stack RAG customer support system with uncertainty communication, source attribution, automation-bias mitigation, prompt injection guards, human escalation, and controlled behavioral A/B testing.
         </p>
         <div className="pt-2 flex flex-wrap gap-3">
           <button
             onClick={onNavigateToChat}
-            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md transition"
+            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs shadow-md transition"
           >
             <span>Launch Support Chat</span>
             <ArrowRight className="w-4 h-4" />
@@ -58,7 +58,7 @@ export const AboutPage: React.FC<{ onNavigateToChat: () => void; onNavigateToStu
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Pillar 1 */}
           <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
               <ShieldAlert className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-sm text-slate-800">1. Automation Bias & Overreliance Mitigation</h3>
@@ -69,7 +69,7 @@ export const AboutPage: React.FC<{ onNavigateToChat: () => void; onNavigateToStu
 
           {/* Pillar 2 */}
           <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
               <Bot className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-sm text-slate-800">2. De-anthropomorphized Persona</h3>
@@ -91,7 +91,7 @@ export const AboutPage: React.FC<{ onNavigateToChat: () => void; onNavigateToStu
 
           {/* Pillar 4 */}
           <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-sm text-slate-800">4. Uncertainty Communication & Safe Refusal</h3>
@@ -102,7 +102,7 @@ export const AboutPage: React.FC<{ onNavigateToChat: () => void; onNavigateToStu
 
           {/* Pillar 5 */}
           <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
               <UserCheck className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-sm text-slate-800">5. Human Escalation with Auto-Summarization</h3>
@@ -113,7 +113,7 @@ export const AboutPage: React.FC<{ onNavigateToChat: () => void; onNavigateToStu
 
           {/* Pillar 6 */}
           <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
               <Languages className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-sm text-slate-800">6. Multilingual Cross-Lingual RAG</h3>
@@ -137,7 +137,7 @@ export const AboutPage: React.FC<{ onNavigateToChat: () => void; onNavigateToStu
         </div>
 
         <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
-          <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <h3 className="font-bold text-sm text-slate-800">AI Safety Risk Register Matrix</h3>
@@ -150,7 +150,7 @@ export const AboutPage: React.FC<{ onNavigateToChat: () => void; onNavigateToStu
       {/* System Architecture */}
       <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <h2 className="font-bold text-base text-slate-900 flex items-center space-x-2">
-          <Database className="w-5 h-5 text-blue-600" />
+          <Database className="w-5 h-5 text-teal-600" />
           <span>Full-Stack Architecture & Pipeline</span>
         </h2>
         <div className="space-y-3 text-xs text-slate-600 leading-relaxed">

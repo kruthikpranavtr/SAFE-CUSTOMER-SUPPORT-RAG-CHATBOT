@@ -49,15 +49,15 @@ export const Layout: React.FC<LayoutProps> = ({
             className="flex items-center space-x-3 cursor-pointer select-none"
             onClick={() => setActiveTab('chat')}
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-teal-600 flex items-center justify-center text-white shadow-md shadow-teal-500/20">
               <Bot className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
                 <span className="font-bold text-slate-900 tracking-tight text-base sm:text-lg">
-                  SafeSupport <span className="text-blue-600">AI</span>
+                  SafeSupport <span className="text-teal-600">AI</span>
                 </span>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/60">
+                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200/60">
                   AI Customer Support Assistant
                 </span>
               </div>
@@ -78,11 +78,11 @@ export const Layout: React.FC<LayoutProps> = ({
                   onClick={() => setActiveTab(item.id)}
                   className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
                     isActive
-                      ? 'bg-blue-50 text-blue-700 shadow-sm border border-blue-200/50'
+                      ? 'bg-teal-50 text-teal-700 shadow-sm border border-teal-200/50'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-blue-600' : 'text-slate-400'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-teal-600' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -98,7 +98,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   onClick={() => onLanguageChange('en')}
                   className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
                     language === 'en'
-                      ? 'bg-white text-blue-700 shadow-xs font-semibold'
+                      ? 'bg-white text-teal-700 shadow-xs font-semibold'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -109,7 +109,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   onClick={() => onLanguageChange('ta')}
                   className={`px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1 ${
                     language === 'ta'
-                      ? 'bg-white text-blue-700 shadow-xs font-semibold'
+                      ? 'bg-white text-teal-700 shadow-xs font-semibold'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -118,8 +118,8 @@ export const Layout: React.FC<LayoutProps> = ({
               </div>
             )}
 
-            <div className="flex items-center space-x-1.5 bg-amber-50 border border-amber-200/70 px-2.5 py-1 rounded-xl text-[11px] text-amber-800 font-medium">
-              <ShieldAlert className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            <div className="flex items-center space-x-1.5 bg-blue-50 border border-blue-200/70 px-2.5 py-1 rounded-xl text-[11px] text-blue-800 font-medium">
+              <ShieldAlert className="w-3.5 h-3.5 text-blue-600 shrink-0" />
               <span>Verify Critical Terms</span>
             </div>
           </div>
@@ -157,7 +157,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     setMobileMenuOpen(false);
                   }}
                   className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-xs font-medium ${
-                    isActive ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'
+                    isActive ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:bg-slate-50'
                   }`}
                 >
                   <Icon className="w-4 h-4" />

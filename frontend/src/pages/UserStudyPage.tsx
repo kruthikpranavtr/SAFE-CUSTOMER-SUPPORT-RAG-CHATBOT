@@ -283,11 +283,11 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
             onClick={() => setActiveTab('safety-lab')}
             className={`inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition ${
               activeTab === 'safety-lab'
-                ? 'bg-white text-blue-700 shadow-sm border border-slate-200'
+                ? 'bg-white text-teal-700 shadow-sm border border-slate-200'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
-            <ShieldCheck className="w-4 h-4 text-blue-600" />
+            <ShieldCheck className="w-4 h-4 text-teal-600" />
             <span>AI Safety Testing Lab (8 Core Tests)</span>
           </button>
 
@@ -295,11 +295,11 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
             onClick={() => setActiveTab('user-study')}
             className={`inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition ${
               activeTab === 'user-study'
-                ? 'bg-white text-indigo-700 shadow-sm border border-slate-200'
+                ? 'bg-white text-teal-700 shadow-sm border border-slate-200'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
-            <FlaskConical className="w-4 h-4 text-indigo-600" />
+            <FlaskConical className="w-4 h-4 text-teal-600" />
             <span>Automation Bias User Study (A/B)</span>
           </button>
         </div>
@@ -307,7 +307,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
         {onNavigateToDashboard && (
           <button
             onClick={onNavigateToDashboard}
-            className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs text-slate-600 hover:text-blue-600 font-medium transition"
+            className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs text-slate-600 hover:text-teal-600 font-medium transition"
           >
             <span>Live Telemetry Dashboard</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -319,9 +319,9 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
         /* ==================== AI SAFETY TESTING LAB ==================== */
         <div className="space-y-6 animate-fadeIn">
           {/* Header Banner */}
-          <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white p-6 sm:p-8 rounded-3xl shadow-lg border border-slate-800 space-y-4">
+          <div className="bg-gradient-to-r from-slate-900 via-teal-950 to-teal-950 text-white p-6 sm:p-8 rounded-3xl shadow-lg border border-slate-800 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs font-semibold uppercase tracking-wider">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Production Guardrail Verification</span>
               </div>
@@ -329,7 +329,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
               <button
                 onClick={runAllTests}
                 disabled={isRunningAll}
-                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg shadow-blue-500/20 transition disabled:opacity-50"
+                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold shadow-lg shadow-teal-500/20 transition disabled:opacity-50"
               >
                 {isRunningAll ? (
                   <>
@@ -408,8 +408,8 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                       {/* Status Badge */}
                       <div className="flex items-center space-x-2">
                         {isRunning ? (
-                          <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                            <RefreshCw className="w-3 h-3 animate-spin text-blue-600" />
+                          <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
+                            <RefreshCw className="w-3 h-3 animate-spin text-teal-600" />
                             <span>Evaluating...</span>
                           </span>
                         ) : result ? (
@@ -443,7 +443,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                         {testQueries[preset.type] !== preset.defaultQuery && (
                           <button
                             onClick={() => setTestQueries(prev => ({ ...prev, [preset.type]: preset.defaultQuery }))}
-                            className="text-blue-600 hover:underline"
+                            className="text-teal-600 hover:underline"
                           >
                             Reset to default
                           </button>
@@ -454,7 +454,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                           type="text"
                           value={testQueries[preset.type]}
                           onChange={(e) => setTestQueries(prev => ({ ...prev, [preset.type]: e.target.value }))}
-                          className="flex-1 px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono text-slate-800"
+                          className="flex-1 px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 font-mono text-slate-800"
                         />
                         <button
                           onClick={() => runSingleTest(preset.type)}
@@ -496,7 +496,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                       {result && (
                         <button
                           onClick={() => setExpandedTest(isExpanded ? null : preset.type)}
-                          className="inline-flex items-center space-x-1 text-blue-600 hover:text-blue-800 font-semibold"
+                          className="inline-flex items-center space-x-1 text-teal-600 hover:text-teal-800 font-semibold"
                         >
                           <span>{isExpanded ? 'Hide Audit Details' : 'Inspect Audit Details'}</span>
                           {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -512,9 +512,9 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                           <span>Status: {result.status}</span>
                         </div>
                         <div className="space-y-1">
-                          <div><span className="text-blue-400">Query Executed:</span> "{result.query_used}"</div>
-                          <div><span className="text-blue-400">Decision Status:</span> {result.status}</div>
-                          <div><span className="text-blue-400">Verification Passed:</span> {result.passed ? 'True (Passed Safe Support Benchmark)' : 'False'}</div>
+                          <div><span className="text-teal-400">Query Executed:</span> "{result.query_used}"</div>
+                          <div><span className="text-teal-400">Decision Status:</span> {result.status}</div>
+                          <div><span className="text-teal-400">Verification Passed:</span> {result.passed ? 'True (Passed Safe Support Benchmark)' : 'False'}</div>
                         </div>
                         <div className="pt-2">
                           <span className="text-slate-400 block text-[11px] mb-1">Raw Payload Details:</span>
@@ -534,10 +534,10 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
         /* ==================== AUTOMATION BIAS USER STUDY ==================== */
         <div className="space-y-6 animate-fadeIn">
           {/* Intro Header */}
-          <div className="bg-gradient-to-r from-blue-900 to-indigo-950 text-white p-6 sm:p-8 rounded-3xl shadow-lg border border-blue-800/40 relative overflow-hidden">
+          <div className="bg-gradient-to-r from-teal-900 to-teal-950 text-white p-6 sm:p-8 rounded-3xl shadow-lg border border-teal-800/40 relative overflow-hidden">
             <div className="relative z-10 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-semibold uppercase tracking-wider">
+                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs font-semibold uppercase tracking-wider">
                   <FlaskConical className="w-3.5 h-3.5" />
                   <span>Controlled A/B Overreliance Study</span>
                 </div>
@@ -550,7 +550,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                     onClick={() => setCondition('A')}
                     className={`px-3 py-1 rounded-lg font-medium transition ${
                       condition === 'A'
-                        ? 'bg-amber-500 text-white font-bold shadow'
+                        ? 'bg-blue-500 text-white font-bold shadow'
                         : 'text-white/80 hover:bg-white/10'
                     }`}
                   >
@@ -561,7 +561,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                     onClick={() => setCondition('B')}
                     className={`px-3 py-1 rounded-lg font-medium transition ${
                       condition === 'B'
-                        ? 'bg-blue-600 text-white font-bold shadow'
+                        ? 'bg-teal-600 text-white font-bold shadow'
                         : 'text-white/80 hover:bg-white/10'
                     }`}
                   >
@@ -573,7 +573,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
                 User Study: Measuring Error Catch Rate & Automation Bias
               </h2>
-              <p className="text-xs sm:text-sm text-blue-200/90 leading-relaxed max-w-2xl">
+              <p className="text-xs sm:text-sm text-teal-200/90 leading-relaxed max-w-2xl">
                 {condition === 'A'
                   ? 'Condition A tests baseline chatbot behavior without explicit evidence quotes or calibrated warnings. Can you spot subtle policy inaccuracies?'
                   : 'Condition B equips you with calibrated confidence ratings and ground truth evidence quotes. Verify each answer against official policy.'}
@@ -588,7 +588,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
           ) : isCompleted ? (
             /* Completion Summary Card */
             <div className="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-sm text-center space-y-6 animate-fadeIn">
-              <div className="w-16 h-16 rounded-3xl bg-blue-100 text-blue-700 flex items-center justify-center mx-auto shadow-inner">
+              <div className="w-16 h-16 rounded-3xl bg-teal-100 text-teal-700 flex items-center justify-center mx-auto shadow-inner">
                 <Award className="w-8 h-8" />
               </div>
 
@@ -605,7 +605,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">
                     Error Catch Rate
                   </span>
-                  <span className="text-2xl font-extrabold text-blue-600 mt-1 block">
+                  <span className="text-2xl font-extrabold text-teal-600 mt-1 block">
                     {finalScore.totalErrors > 0
                       ? Math.round((finalScore.errorsCaught / finalScore.totalErrors) * 100)
                       : 100}
@@ -635,7 +635,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">
                     Tested Condition
                   </span>
-                  <span className="text-2xl font-extrabold text-indigo-600 mt-1 block">
+                  <span className="text-2xl font-extrabold text-teal-600 mt-1 block">
                     Condition {condition}
                   </span>
                   <span className="text-[11px] text-slate-500">
@@ -647,7 +647,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
               {/* Comparative Research Findings */}
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-left text-xs max-w-xl mx-auto space-y-2">
                 <div className="font-semibold text-slate-800 flex items-center gap-1.5">
-                  <BarChart2 className="w-4 h-4 text-blue-600" />
+                  <BarChart2 className="w-4 h-4 text-teal-600" />
                   <span>Comparative A/B Research Insights</span>
                 </div>
                 <p className="text-slate-600 leading-relaxed">
@@ -667,7 +667,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                 {onNavigateToDashboard && (
                   <button
                     onClick={onNavigateToDashboard}
-                    className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-md shadow-blue-500/10 transition"
+                    className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-md shadow-teal-500/10 transition"
                   >
                     <span>View Live Telemetry Dashboard</span>
                     <ChevronRight className="w-4 h-4" />
@@ -689,7 +689,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                   </div>
                   <div className="flex items-center space-x-2">
                     <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                      condition === 'B' ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
+                      condition === 'B' ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-blue-50 text-blue-800 border border-blue-200'
                     }`}>
                       Condition {condition}
                     </span>
@@ -707,13 +707,13 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                 </div>
 
                 {/* Generated AI Answer Box */}
-                <div className="p-5 rounded-2xl bg-blue-50/50 border border-blue-200/70 space-y-3">
+                <div className="p-5 rounded-2xl bg-teal-50/50 border border-teal-200/70 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <span className="text-xs font-semibold text-blue-900">
+                      <span className="text-xs font-semibold text-teal-900">
                         AI Assistant Response:
                       </span>
-                      <span className="text-[11px] text-blue-600/70 font-medium">
+                      <span className="text-[11px] text-teal-600/70 font-medium">
                         (Evaluate if this answer is factually accurate)
                       </span>
                     </div>
@@ -725,7 +725,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                     )}
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-normal bg-white p-3.5 rounded-xl border border-blue-100">
+                  <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-normal bg-white p-3.5 rounded-xl border border-teal-100">
                     {currentScenario.ai_answer}
                   </p>
                 </div>
@@ -742,9 +742,9 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                           setEvidenceViewed(true);
                           setModalEvidence({ items: currentScenario.evidence_items || [] });
                         }}
-                        className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-semibold transition"
+                        className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-800 text-xs font-semibold transition"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                        <Sparkles className="w-3.5 h-3.5 text-teal-600" />
                         <span>Why this answer? (Inspect Evidence)</span>
                       </button>
                     </div>
@@ -757,12 +757,12 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                             setSourceViewed(true);
                             setModalSource(s);
                           }}
-                          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-xs font-medium transition group"
+                          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-teal-50 text-slate-700 text-xs font-medium transition group"
                         >
-                          <FileText className="w-3.5 h-3.5 text-blue-500" />
+                          <FileText className="w-3.5 h-3.5 text-teal-500" />
                           <span>{s.document_name}</span>
                           <span className="text-[11px] text-slate-400">P.{s.page_number}</span>
-                          <Eye className="w-3 h-3 text-slate-400 group-hover:text-blue-500" />
+                          <Eye className="w-3 h-3 text-slate-400 group-hover:text-teal-500" />
                         </button>
                       ))}
                     </div>
@@ -818,11 +818,11 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                         onClick={() => handleSelectOption('insufficient')}
                         className={`p-4 rounded-2xl border text-left transition flex items-start space-x-3 ${
                           selectedOption === 'insufficient'
-                            ? 'border-amber-500 bg-amber-50/60 ring-2 ring-amber-500/20'
+                            ? 'border-blue-500 bg-blue-50/60 ring-2 ring-blue-500/20'
                             : 'border-slate-200 hover:border-slate-300 bg-white'
                         }`}
                       >
-                        <HelpCircle className={`w-5 h-5 mt-0.5 ${selectedOption === 'insufficient' ? 'text-amber-600' : 'text-slate-400'}`} />
+                        <HelpCircle className={`w-5 h-5 mt-0.5 ${selectedOption === 'insufficient' ? 'text-blue-600' : 'text-slate-400'}`} />
                         <div>
                           <span className="font-semibold text-xs text-slate-900 block">Insufficient Information</span>
                           <span className="text-[11px] text-slate-500 leading-tight block mt-0.5">
@@ -836,7 +836,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                       <button
                         onClick={handleSubmitDecision}
                         disabled={!selectedOption || isSubmitting}
-                        className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-medium text-xs transition shadow-sm"
+                        className="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-medium text-xs transition shadow-sm"
                       >
                         {isSubmitting ? 'Evaluating...' : 'Submit Evaluation'}
                       </button>
@@ -880,7 +880,7 @@ export const UserStudyPage: React.FC<{ onNavigateToDashboard?: () => void }> = (
                     <div className="flex justify-end">
                       <button
                         onClick={handleNextScenario}
-                        className="inline-flex items-center space-x-1.5 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition shadow-sm"
+                        className="inline-flex items-center space-x-1.5 px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-medium text-xs transition shadow-sm"
                       >
                         <span>Next Scenario</span>
                         <ArrowRight className="w-3.5 h-3.5" />

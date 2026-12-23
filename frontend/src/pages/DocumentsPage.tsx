@@ -137,7 +137,7 @@ export const DocumentsPage: React.FC = () => {
           disabled={isReindexing}
           className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition"
         >
-          <RefreshCw className={`w-4 h-4 ${isReindexing ? 'animate-spin text-blue-600' : 'text-slate-500'}`} />
+          <RefreshCw className={`w-4 h-4 ${isReindexing ? 'animate-spin text-teal-600' : 'text-slate-500'}`} />
           <span>{isReindexing ? 'Re-indexing...' : 'Re-index All Documents'}</span>
         </button>
       </div>
@@ -145,12 +145,12 @@ export const DocumentsPage: React.FC = () => {
       {/* Upload Box */}
       <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <h3 className="font-semibold text-sm text-slate-800 mb-3 flex items-center space-x-2">
-          <Upload className="w-4 h-4 text-blue-600" />
+          <Upload className="w-4 h-4 text-teal-600" />
           <span>Upload Document (.PDF, .TXT, .DOCX)</span>
         </h3>
 
         <form onSubmit={handleUpload} className="space-y-4">
-          <div className="border-2 border-dashed border-slate-300 hover:border-blue-400 rounded-xl p-6 text-center bg-slate-50/50 transition">
+          <div className="border-2 border-dashed border-slate-300 hover:border-teal-400 rounded-xl p-6 text-center bg-slate-50/50 transition">
             <input
               type="file"
               id="file-upload"
@@ -165,7 +165,7 @@ export const DocumentsPage: React.FC = () => {
               <FileBox className="w-10 h-10 text-slate-400" />
               <div className="text-xs font-medium text-slate-700">
                 {selectedFile ? (
-                  <span className="text-blue-600 font-semibold">{selectedFile.name} ({formatFileSize(selectedFile.size)})</span>
+                  <span className="text-teal-600 font-semibold">{selectedFile.name} ({formatFileSize(selectedFile.size)})</span>
                 ) : (
                   <span>Click to select or drag and drop company documents</span>
                 )}
@@ -195,7 +195,7 @@ export const DocumentsPage: React.FC = () => {
             <button
               type="submit"
               disabled={!selectedFile || isUploading}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-medium text-xs shadow-sm transition flex items-center space-x-2"
+              className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-medium text-xs shadow-sm transition flex items-center space-x-2"
             >
               <Upload className="w-4 h-4" />
               <span>{isUploading ? 'Extracting & Indexing...' : 'Upload & Process'}</span>
@@ -237,7 +237,7 @@ export const DocumentsPage: React.FC = () => {
                 {documents.map((doc) => (
                   <tr key={doc.id} className="hover:bg-slate-50/80 transition">
                     <td className="py-3 px-6 font-medium text-slate-800 flex items-center space-x-2">
-                      <FileText className="w-4 h-4 text-blue-500 shrink-0" />
+                      <FileText className="w-4 h-4 text-teal-500 shrink-0" />
                       <span className="truncate max-w-xs">{doc.filename}</span>
                     </td>
                     <td className="py-3 px-4 font-mono text-[11px] text-slate-500">
@@ -248,7 +248,7 @@ export const DocumentsPage: React.FC = () => {
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                           doc.status === 'Ready'
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : 'bg-amber-50 text-amber-700 border border-amber-200'
+                            : 'bg-blue-50 text-blue-700 border border-blue-200'
                         }`}
                       >
                         {doc.status}
@@ -266,7 +266,7 @@ export const DocumentsPage: React.FC = () => {
                     <td className="py-3 px-6 text-right space-x-2">
                       <button
                         onClick={() => handleInspectChunks(doc.id, doc.filename)}
-                        className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition text-[11px]"
+                        className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:text-teal-600 hover:bg-teal-50 transition text-[11px]"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Chunks</span>
