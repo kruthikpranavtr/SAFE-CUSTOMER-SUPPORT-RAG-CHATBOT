@@ -70,7 +70,7 @@ class LLMService:
         return self._local_grounded_synthesis(query, context_chunks, confidence_level, language)
 
     async def _call_gemini(self, query: str, context_chunks: List[Dict[str, Any]], language: str) -> str:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={self.gemini_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{settings.GEMINI_MODEL}:generateContent"
         formatted_context = "\n\n".join([
             PromptGuard.wrap_context_safely(c['document_name'], c['page_number'], c['content_snippet'])
             for c in context_chunks
@@ -81,14 +81,19 @@ class LLMService:
         
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 600}
+            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 2048}
         }
         
         async with httpx.AsyncClient(timeout=15.0) as client:
-            resp = await client.post(url, json=payload)
+            # The key goes in a header so it never appears in logged addresses
+            resp = await client.post(url, json=payload, headers={"x-goog-api-key": self.gemini_key})
             if resp.status_code == 200:
                 data = resp.json()
-                return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                parts = data["candidates"][0]["content"].get("parts", [])
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+                if not text:
+                    raise Exception("Gemini returned an empty answer")
+                return text
             raise Exception(f"Gemini status {resp.status_code}: {resp.text}")
 
     async def _call_openai(self, query: str, context_chunks: List[Dict[str, Any]], language: str) -> str:

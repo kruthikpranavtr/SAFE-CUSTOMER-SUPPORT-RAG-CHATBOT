@@ -36,7 +36,7 @@ export const RiskRegisterPage: React.FC = () => {
   const partialCount = risks.filter((r) => r.status === 'Partially Mitigated').length;
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-6 max-w-7xl w-full min-w-0 mx-auto">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
