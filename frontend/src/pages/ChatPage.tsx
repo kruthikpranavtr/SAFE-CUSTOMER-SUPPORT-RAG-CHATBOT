@@ -862,7 +862,8 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                         </div>
 
                         <div className="flex flex-wrap gap-2">
-                          {msg.sources && msg.sources.map((s, idx) => (
+                          {/* one chip per document page, even if several passages came from it */}
+                          {msg.sources && msg.sources.filter((s, i, all) => all.findIndex((o) => o.document_name === s.document_name && o.page_number === s.page_number) === i).map((s, idx) => (
                             <button
                               key={idx}
                               onClick={() => setActiveSource(s)}
