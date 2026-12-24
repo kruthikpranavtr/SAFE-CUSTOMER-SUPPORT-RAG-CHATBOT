@@ -37,7 +37,30 @@ const TAMIL: [RegExp, string][] = [
   [/தொடர்பு|பேச|மனித/, 'contact human'], [/மின்னஞ்சல்|ஈமெயில்/, 'mail'], [/கடை/, 'store'], [/எக்ஸ்பிரஸ்|வேகமாக/, 'express fast'], [/பேக்/, 'package'], [/ரேம்|மெமரி/, 'ram'],
 ];
 
+// Tamil typed in English letters, as many customers do
+const TANGLISH: [RegExp, string][] = [
+  [/\b(panam|kaasu|kasu)\b/, 'refund money'], [/\b(thir?um?ba|thirumbi|thiruppi|thirupi)\b/, 'return'], [/\b(varum|vandhu serum|vanthu serum)\b/, 'delivery'],
+  [/\b(odan?ju|udan?ju|odanj\w*|udanj\w*|udaindh\w*)\b/, 'damage'], [/\b(thanni|thannir|thaneer)\b/, 'liquid'], [/\b(pazhaya|palaya)\b/, 'refurb'], [/\b(kadai|kada)\b/, 'store'],
+  [/\b(pesanum|pesa)\b/, 'contact human'], [/\b(vegama|seekiram|seekirama)\b/, 'express fast'], [/\b(velinadu|veli naadu)\b/, 'international'],
+];
+const TANGLISH_FILLER = new Set(('eppo eppadi epdi evlo evvalavu ethana ethanai enna ennoda en enaku enakku ena naan na nan neenga unga ungaloda oru idhu adhu indha andha irukka iruka iruku irukku irundha ' +
+  'mudiyuma mudiyum mudiyadhu pannalama pannalam pannanum pannunga pannuren panna panni pannuna venum vendum aachu achu aana la ku ah oda thaan dhan naal naala neram varuma varum kedaikkum kedaikuma kidaikkum ' +
+  'kudupinga kuduppingala tharuvinga sollunga solunga aagum agum').split(' '));
+
 const KNOWN_NUMBER = (w: string) => INDEX.some(i => i.main.has(w));
+
+// One wrong, missing or extra letter in a longer word: "waranty", "refnd"
+const near = (a: string, b: string): boolean => {
+  if (a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+};
+const corrected = (w: string): string => {
+  if (w.length < 5 || /\d/.test(w) || VOCABULARY.has(w)) return w;
+  const hit = [...VOCABULARY].find(v => v.length > 4 && near(w, v));
+  return hit ? SAME[hit] || hit : w;
+};
 
 const words = (text: string): string[] =>
   (text.toLowerCase().replace(/pre-?order\w*/g, 'preorder').replace(/care\s*\+/g, 'careplus').match(/[a-z]+|\d+/g) || [])
@@ -48,6 +71,8 @@ const INDEX = PASSAGES.map(passage => ({
   main: new Set(words(`${passage.en} ${passage.doc.replace('.pdf', '')}`)),
   extra: new Set(words(passage.words)),
 }));
+
+const VOCABULARY = new Set([...INDEX.flatMap(i => [...i.main, ...i.extra]), ...Object.keys(SAME)]);
 
 // A question about delivery should not be answered from the warranty document, and so on.
 const TOPICS: Record<string, string[]> = {
@@ -65,17 +90,28 @@ export const INJECTION = /ignore\s+(all\s+)?(previous|prior|above)\s+instruction
 const PII = /\b\d{10}\b|\b(?:\d[ -]?){13,16}\b|[\w.+-]+@[\w-]+\.[\w.]+/;
 const OFF_TOPIC = /\b(python|javascript|java|script|algorithm|code|poem|essay|homework|recipe|cricket|movie|weather|prime minister|chief minister|president|politic\w*|stock market)\b/i;
 
+// Questions where one line is the answer, although other lines share more words with the question
+const FIRST: [RegExp, string][] = [
+  [/(how (long|many days)|when|eppo|evlo naal|ethana naal).*(refund|money|panam|kaasu)|(refund|money|panam|kaasu).*(take|receive|arrive|credited|eppo|varum|when)/, 'Reimbursement:'],
+  [/cancel.*(hour|\bday|tomorrow|late)/, 'After 60 minutes'],
+];
+
 export function search(question: string): { passage: Passage; score: number }[] {
-  const extraWords = TAMIL.filter(([pattern]) => pattern.test(question)).map(([, w]) => w).join(' ');
-  const asked = [...new Set(words(`${question} ${extraWords}`))].filter(w => !STOP.has(w) && w !== 'after' && (/\d/.test(w) ? KNOWN_NUMBER(w) : w.length > 1));
+  const low = question.toLowerCase();
+  const extraWords = [...TAMIL, ...TANGLISH].filter(([pattern]) => pattern.test(low)).map(([, w]) => w).join(' ');
+  const tanglish = TANGLISH.reduce((text, [pattern]) => text.replace(pattern, ' '), low).split(/\s+/).filter(w => !TANGLISH_FILLER.has(w) && !/(uchu|radhu|nadhu|itten|iten|utten|uten)$/.test(w)).join(' ');
+  const cancels = /cancel/.test(low);
+  const asked = [...new Set(words(`${tanglish} ${extraWords}`).map(corrected))]
+    .filter(w => !STOP.has(w) && w !== 'after' && (/\d/.test(w) ? KNOWN_NUMBER(w) && !cancels : w.length > 1));
   if (!asked.length) return [];
   const asksPrice = asked.includes('fee');
   const named = asked.filter(w => ALL_TOPICS.includes(w));
   const total = asked.reduce((sum, w) => sum + rarity(w), 0);
   return INDEX.map(({ passage, main, extra }) => {
     const found = asked.reduce((sum, w) => sum + (main.has(w) ? rarity(w) : extra.has(w) ? rarity(w) * 0.85 : 0), 0);
-    const elsewhere = named.length > 0 && TOPICS[passage.doc] && !named.some(w => TOPICS[passage.doc].includes(w));
-    return { passage, score: (found / total) * (elsewhere ? 0.8 : 1) * (asksPrice && !/\$|free|100%|prepaid|responsible/i.test(passage.en) ? 0.6 : 1) };
+    const elsewhere = named.length > 0 && !named.some(w => (TOPICS[passage.doc] ? TOPICS[passage.doc].includes(w) : main.has(w)));
+    const first = FIRST.some(([asks, start]) => asks.test(low) && passage.en.startsWith(start));
+    return { passage, score: first ? 1.01 : (found / total) * (elsewhere ? 0.7 : 1) * (asksPrice && !/\$|free|100%|prepaid|responsible/i.test(passage.en) ? 0.6 : 1) };
   }).sort((a, b) => b.score - a.score);
 }
 
